@@ -1,20 +1,13 @@
 package main
 
 import (
-	"flag"
 	"fmt"
-	"os"
+	"time"
 )
 
 func main() {
-	serial := flag.String("serial", "", "serial number")
-	flag.Parse()
 
-	if *serial == "" {
-		fmt.Println("Error: Serial number is required.")
-		flag.Usage()
-		os.Exit(2)
-	}
-
-	fmt.Printf("Serial number provided: %s\n", *serial)
+	labelDate := time.Now().Format("01 / 02 / 06")
+	zpl := fmt.Sprintf("^XA\n^FO50,50\n^A0N,50,50\n^FD%s^FS\n^XZ\n", labelDate)
+	fmt.Print(zpl)
 }
