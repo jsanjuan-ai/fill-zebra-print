@@ -3,9 +3,27 @@ package main
 import (
 	"flag"
 	"fmt"
+	"net"
 	"os"
 	"time"
 )
+
+const printerAddress = "x.x.x.x" // Replace with the actual printer address
+
+func sendToPrinter(address, zpl string) error {
+	conn, err := net.Dial("tcp", address)
+	if err != nil {
+		return fmt.Errorf("failed to connect to printer: %w", err)
+	}
+	defer conn.Close()
+
+	_, err = conn.Write([]byte(zpl))
+	if err != nil {
+		return fmt.Errorf("failed to send data to printer: %w", err)
+	}
+
+	return nil
+}
 
 func main() {
 
@@ -20,5 +38,11 @@ func main() {
 	}
 
 	zpl := fmt.Sprintf("^XA\n^FO50,50\n^A0N,50,50\n^FD%s BY %s^FS\n^XZ\n", labelDate, *by)
+	if err := sendToPrinter(printerAddress, zpl); err != nil {
+		fmt.Printf("Error sending to printer: %v\n", err)
+		os.Exit(1)
+	}
+	fmt.Println("Label sent to printer successfully.")
+
 	fmt.Print(zpl)
 }
