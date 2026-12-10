@@ -7,4 +7,4 @@ The purpose of this binary is to automate the label printing for filling the rac
 - MM / DD / YY BY
 
 ### Usage: 
-```go run ./cmd/fill-label```
+```go run ./cmd/fill-label -by NAME```
