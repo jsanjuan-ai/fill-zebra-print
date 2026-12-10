@@ -10,6 +10,7 @@ import (
 
 const printerAddress = "x.x.x.x" // Replace with the actual printer address
 
+// helper function to send generated ZPL to the printer
 func sendToPrinter(address, zpl string) error {
 	conn, err := net.Dial("tcp", address)
 	if err != nil {
@@ -37,6 +38,7 @@ func main() {
 		os.Exit(2)
 	}
 
+	// using ZPL to format label with date and "by" information
 	zpl := fmt.Sprintf("^XA\n^FO50,50\n^A0N,50,50\n^FD%s BY %s^FS\n^XZ\n", labelDate, *by)
 	if err := sendToPrinter(printerAddress, zpl); err != nil {
 		fmt.Printf("Error sending to printer: %v\n", err)
